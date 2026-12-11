@@ -28,3 +28,14 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### Vendored front-end assets ###
+# Templates/libraries copied into static/ ship their own npm/composer manifests.
+# They are not used by the Gradle build or at runtime, but GitHub Dependabot
+# scans them and raises alerts for their dev tooling, so keep them out of git.
+src/main/resources/static/**/package.json
+src/main/resources/static/**/package-lock.json
+src/main/resources/static/**/yarn.lock
+src/main/resources/static/**/pnpm-lock.yaml
+src/main/resources/static/**/composer.json
+src/main/resources/static/**/composer.lock
